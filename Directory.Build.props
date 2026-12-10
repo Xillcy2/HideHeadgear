@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    One source, two builds for every project here (the mod, its tests, HideHeadgearCheck): Classic (games up to 0.17.1, the eleven-assembly layout)
+    and Modern (0.17.2 on, four assemblies), packaged together by MeitouMods/_dual/package.py (dist/). dotnet build -p:MeitouLayout=Classic|Modern
+    (default Modern); -p:GameDir=<folder> or MEITOU_GAME_DIR picks another game of that layout (for checks). See MeitouMods/_dual/README.md.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)_dual\Meitou.Dual.props" />
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);_dual/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

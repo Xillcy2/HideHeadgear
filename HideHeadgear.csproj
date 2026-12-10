@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hide Headgear: a code mod for Meitou (code-mod API v1). Built twice by MeitouMods/_dual (Directory.Build.props): HideHeadgear.Classic.dll and
+       HideHeadgear.Modern.dll; package.py adds the HideHeadgear.dll entry that picks one. The game supplies its DLLs. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>HideHeadgear.$(MeitouLayout)</AssemblyName>
+    <RootNamespace>HideHeadgear</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="HideHeadgear.Tests\**;HideHeadgearCheck\**" />
+    <InternalsVisibleTo Include="HideHeadgear.Tests" />
+    <InternalsVisibleTo Include="HideHeadgearCheck" />
+  </ItemGroup>
+  <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
+</Project>

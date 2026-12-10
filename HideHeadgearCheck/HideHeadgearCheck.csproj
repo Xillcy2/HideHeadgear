@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks of Hide Headgear against the real install: every member and patch found and applied in the game's own DLLs (hooks), and real
+       looks built from the game's data without their hats and backpacks (looks). Build and run it for each layout: Modern against 0.17.2
+       (default), Classic against 0.16.1 (default) or 0.17.1 with -p:MeitouLayout=Classic -p:GameDir=<game folder> and a newer
+       game with -p:GameDir=<folder> '-p:BaseOutputPath=bin\x\' '-p:BaseIntermediateOutputPath=obj\x\'. It runs against the game folder it was built for. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <MeitouGamePrivate>true</MeitouGamePrivate>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HideHeadgear.csproj" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameDir</_Parameter1>
+      <_Parameter2>$(GameDir)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
+</Project>
